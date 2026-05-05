@@ -1,0 +1,15 @@
+
+.spacer10{
+    height: 10px;
+    width: 100%;
+}
+.anchor-link {
+    outline: none;
+    text-decoration: none;
+}
+
+.anchor-link h1::after {
+    font-family:"Ubuntu Condensed", sans-serif;
+    content: "";
+    font-weight: 900;  
+}

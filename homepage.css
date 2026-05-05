@@ -1,0 +1,313 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+body {
+    padding: 0px;
+    margin: 0px;
+    background: #f6f6f6;
+}
+header {
+    background: #008489 ;
+    height: 66px;
+    position: fixed;
+    z-index: 5;
+    width: 100%;
+}
+
+header * {
+    color: white;
+
+}
+
+header .logo {
+    float: left;
+    height: inherit;
+    margin-left: 2em;
+
+}
+
+header .logo-text {
+    margin: 5px;
+    font-family:  'Miniver', serif;
+}
+
+header .logo-text span {
+    color: #0ce5ed;
+}
+
+header ul {
+    float: right;
+    font-family: 'Times New Roman', Times, serif;
+    margin: 0px;
+    list-style: none;
+    padding: 0px;
+}
+
+header ul li {
+    float: left;
+    position: relative;
+}
+
+header ul li ul {
+    position: absolute;
+    top: 66px;
+    right: 0px;
+    width: 180px;
+    display: none;
+}
+
+header ul li:hover ul {
+    display: block;
+}
+
+header ul li ul li {
+    width: 100%;
+}
+
+header ul li ul li a {
+    padding: 10px;
+    color: grey;
+    background: white;
+}
+
+header ul li ul li a.logout {
+    color: red;
+}
+
+header ul li ul li a:hover {
+    background: #a6a8a8;
+}
+
+
+header ul li a {
+    display: block;
+    padding: 21px;
+    font-size: 1.1em;
+    text-decoration: none;
+}
+
+header ul li a:hover {
+    background: #0b5457;
+    transition: 0.5s;
+}
+
+
+header .menu-toggle {
+    display: none;
+}
+
+.hero-section {
+    min-height: 100vh;
+    background: white;
+    
+}
+
+
+
+.hero-section .section-content {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    color: black;
+    justify-content: space-between;
+    padding-left: 20px;
+     
+
+}
+
+.hero-section .hero-details .title {
+font-size: 3em;
+color: black;
+font-family: "Miniver", sans-serif;
+padding-top: 20px;
+padding-right: 15px;
+}
+
+.hero-section .hero-details .subtitle {
+    margin-top: 8px;
+    max-width: 70%;
+    font-size: x-large;
+    font-weight: 400;
+    padding-right: 15px;
+    padding-top: 4px;
+}
+
+.hero-section .hero-details .description {
+    max-width: 70%;
+    margin-top: 24px 0px 40px;
+    font-size: medium;
+    padding-right: 30px;
+}
+  
+.hero-section .hero-image {
+    max-width: 500px;
+    margin-right: 30px;
+}
+
+.hero-section .hero-details .buttons {
+    display: flex;
+    gap: 23px;
+}
+
+.hero-section .hero-details .button {
+    padding: 10px 26px ;
+    border: 2px solid transparent;
+    color: black;
+    border-radius: .7em;
+    background: #13cfd6;
+    font-weight: 300;
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+
+.hero-section .hero-details .button:hover,
+.hero-section .hero-details .contact-us {
+    color: blue;
+    border: 2px solid transparent;
+    background: transparent;
+    text-decoration: none;
+}
+
+.hero-section .hero-details .contact-us:hover {
+    background:#13cfd6 ;
+    color: black;
+    border-color: #a6a8a8;
+}
+/* madia queries */
+
+@media(max-width: 750px) {
+    header {
+        position: relative;
+    }
+    header ul {
+        width: 100%;
+        background-color: #0E94A0;
+        max-height: 0px;
+        overflow: hidden;
+    }
+
+    .showing {
+        max-height: 100em;
+    }
+
+    header ul li {
+        width: 100%;
+    }
+
+    header ul li ul {
+        position: static;
+        display: block;
+        width: 100%;
+        
+    }
+
+    header ul li ul li a {
+    padding: 10px;
+    color: white;
+    background: inherit;
+    padding-left: 50px;
+}
+
+
+header ul li ul li a.logout {
+    color: red;
+}
+
+header .menu-toggle {
+    display: block;
+    right: 20px;
+    top: 20px;
+    font-size: 1.9em;
+    position: absolute;
+}
+
+header .logo {
+    margin-left: .5em;
+
+}
+
+.hero-section .section-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    justify-content: center;
+    padding: 30px 20px 20px;
+    gap: 50px;
+}
+
+.hero-section .hero-details :is(.subtitle, .description) {
+    max-width: 100%;
+}
+
+.hero-section .hero-details .buttons {
+    justify-content: center;
+}
+
+.hero-section .hero-image {
+    max-width: 270px;
+    margin-right: 0;
+}
+
+.footer .copyright{
+    
+   position: relative;
+   clear: both;
+}
+}
+
+    
+.footer{
+    background-color: #008489;
+    color: #cbcbcb;
+    font-family:"ubuntu condensed", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+      flex-direction: column;
+      margin-top: -4px;
+}
+.footer > .footer-logo img{
+    /* filter: brightness(50%); */
+    opacity: 0.5;
+}
+.footer > .footer-phone-hours span {
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 1em;
+    letter-spacing: 2px;
+}
+.footer > .footer-phone-hours > .hours {
+    font-size: 0.8em;
+    color: #cea135;
+    text-transform: capitalize;
+    
+}
+
+
+
+
+
+
+.footer > .social-media-icons-wrapper a {
+     font-size: 1.5em;
+   color: #cbcbcb;
+   transition: o.5s;
+ 
+}
+
+.footer > .social-media-icons-wrapper a:hover {
+    color: #cea135;
+}
+
+.footer > .copyright-wrapper {
+    font-size: 0.8em;
+    margin-bottom:22px;
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    padding-top: 30px;
+}

@@ -1,0 +1,167 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background: linear-gradient(#ffdad5,#fff7f9);
+}
+
+.contact-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background: white;
+}
+
+.contact-left {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+}
+
+.contact-left-title h2 {
+    font-style: 600;
+    color: rgb(41, 177, 177);
+    font-size: 40px;
+    margin-bottom: 5px;
+    
+}
+
+.contact-left-title hr {
+    border: none;
+    width: 120px;
+    height: 5px;
+    background-color: aquamarine;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.contact-inputs {
+    width: 400px;
+    height: 50px;
+    border: none;
+    outline: none;
+    padding-left: 25px;
+    font-weight: 500;
+    color: black;
+    border-radius: 50px;
+    background: #bcb8b8;
+
+}
+
+.contact-left textarea {
+    height: 140px;
+    padding-top: 15px;
+    border-radius: 20px;
+    background: #bcb8b8;
+}
+
+.contact-inputs:focus {
+    border: 2px solid rgb(31, 152, 152);
+}
+.contact-inputs::placeholder {
+    color: black;
+}
+
+.contact-left button {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 16px;
+    color: #fff;
+    gap: 10px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(270deg,rgb(31, 152, 152),aquamarine);
+    cursor: pointer;
+}
+
+.contact-left button:hover {
+    background: linear-gradient(270deg,aquamarine,rgb(31, 152, 152));
+}
+
+.contact-right img {
+    width: 500px;
+    background: white;
+}
+
+
+@media only screen and (max-width: 750px) {
+
+      header .logo {
+         float: none;
+         display: block;
+         margin: 0px auto;
+      }
+   
+      header ul {
+         float: none;
+         display: block;
+         
+      }
+   
+      header ul li {
+         float: none;
+         display: inline-block;
+      }
+         header ul li ul {
+            position: static;
+            display: block;
+            width: 100%;
+        }
+          header ul li ul li a {
+         padding: 10px;
+         color: white;
+         background: #008489;
+         padding-left: 50px;
+      }
+   
+      header .menu-toggle {
+         display: block;
+         position: absolute;
+         right: 30px;
+         top: 20px;
+         cursor: pointer;
+      }
+   
+         .nav.showing {
+             display: block;
+             overflow: none;
+         }
+    
+        
+         .contact-container {
+             gap: 50px;
+             flex-wrap: wrap;
+             flex: 0 0 100%;
+             max-width: 100%;
+             padding-right: 20px;
+             padding-top: 10px;
+             padding-bottom: 520px;
+         }
+            .contact-right img {
+                display: none;
+            }
+        .contact-left {
+            align-items: center;
+        }
+        .contact-left-title h2 {
+            text-align: center;
+        }
+
+        .contact-left .contact-inputs {
+            width: 250px;
+        }
+
+        .footer .copyright {
+            text-align: center;
+            position: relative;
+        }
+     
+  
+}

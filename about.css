@@ -1,0 +1,117 @@
+.about-section {
+    padding: 120px 0px;
+    background: whitesmoke;
+}
+
+:root {
+    --border-radius-circle: 50%;
+    --border-radius-s: 8px;
+    --border-radius-medium: 30px;
+}
+
+.about-section .about-details {
+    max-width: 50%;
+}
+
+.about-section .section-content {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.about-section .about-image-wrapper .about-image {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius-circle);
+}
+
+.section-title {
+    text-align: center;
+    padding: 60px 0px 100px;
+    text-transform: uppercase;
+    font-size: x-large;
+    color: black;
+}
+
+.section-title::after {
+    content: "";
+    width: 80px;
+    height: 5px;
+    display: block;
+    margin: 10px auto 0;
+    border-radius: var(--border-radius-s);
+    background: #008489;
+}
+
+.about-section .about-details .section-title {
+    padding: 0;
+}
+
+.about-section .about-details .text {
+    line-height: 30px;
+    margin: 50px 0 30px;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.about-section .social-link-list {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    background: transparent;
+    
+}
+
+.about-section .social-link-list .social-link:hover {
+    color: #008489;
+}
+
+.about-section .social-link-list .social-link {
+    color: black;
+    font-size: x-large;
+    transition: 0.2 ease;
+}
+
+@media screen and (max-width: 500px) {
+
+.about-section .section-content {
+    flex-direction: column;
+    gap: 70px;
+
+}
+
+.about-section .about-image-wrapper .about-image {
+    width: 100%;
+    height: 100%;
+    max-width: 250px;
+    aspect-ratio: 1;
+}
+
+.about-section .about-details {
+    max-width: 100%;
+}
+    
+}
+
+.footer{
+    background-color: #008489;
+    color: #cbcbcb;
+    font-family:"ubuntu condensed", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+      flex-direction: column;
+      margin-top: -4px;
+}
+
+.footer > .copyright-wrapper {
+    font-size: 0.8em;
+    margin-bottom:22px;
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    padding-top: 30px;
+}

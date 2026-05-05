@@ -1,0 +1,523 @@
+ @import url('https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+ 
+ 
+ * {
+    box-sizing: border-box;
+ }  
+ 
+ 
+ body{
+    background: #f6f6f6;
+    margin: 0px;
+    padding: 0px;
+   font-family: 'Times New Roman', Times, serif;
+ }
+ 
+ h1,h2,h3,h4,h5,h6{
+    font-family: "poppins", serif;
+    color: #444;
+    margin: 5px;
+    }
+
+    a {
+         text-decoration: none;
+         color: #0E94A0;
+         font-size: 0.8em;
+    }
+
+    .clearfix::after {
+        content: "";
+        display: block;
+        clear: both;
+     }
+
+     .btn {
+      padding: .5rem 1rem;
+      background: #0E94A0;
+      color: white;
+      border: 1px solid transparent;
+      border-radius: .25rem;
+     }
+
+     .btn:hover {
+        background: #0c5d66;
+        color: white !important;
+        
+     }
+
+     .text-input {
+      padding: .7rem;
+      display: block;
+      width: 100%;
+      border-radius: 5px;
+      outline: none;
+      color: #444;
+      line-height: 1.5rem;
+      font-family: "poppins", serif;
+      border: 1px solid #ccc;
+      font-size: 1.2em;
+     }
+
+ header{
+    background: #008489;
+    height: 66px;
+ }
+
+ header * {
+    color: #fff;
+    
+ }
+
+ header .logo {
+    float: left;
+    height: inherit;
+    margin-left: 2em;
+ }
+
+ header .logo-text {
+    margin: 8px;
+    font-family: 'Miniver', serif;
+ }
+
+  header .logo-text span {
+    color: #12e4eb;
+    
+  }
+
+ header ul {
+    float: right;
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+
+ }
+
+    header ul li {
+        float: left;
+        position: relative;
+    }
+
+    header ul li ul {
+        position: absolute;
+        top: 66px;
+        right: 0px;
+        width: 180px;
+        display: none;
+        z-index: 88888;
+    }
+
+        header ul li:hover ul {
+            display: block;
+        }
+
+    header ul li ul li {
+        width: 100%;
+    }
+
+     header ul li ul li a {
+        padding: 10px;
+        color: #444;
+        background: white;
+      
+     }
+
+      header ul li ul li a.logout {
+        color: red;
+      }
+
+      header ul li ul li a:hover {
+        background: #006669;
+        transition: 0.5s;
+     }
+    
+
+    header ul li a {
+        display: block;
+        padding: 21px;
+        font-size: 1.1em;
+        text-decoration: none;
+    }
+
+     header ul li a:hover {
+        background: #006669;
+        transition: 0.5s;
+     }
+
+ header .menu-toggle {
+    display: none;
+ }
+
+ .page-wrapper a:hover {
+      color: #006669;
+   
+ }
+
+ /* post slider */
+
+ .post-slider {
+   position: relative;
+ }
+
+ .post-slider .slider-title {
+    text-align: center;
+    margin: 30px auto;
+ }
+
+ .post-slider .next{
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    cursor: pointer;
+    font-size: 2em;
+    color: #12e4eb;
+    
+ }
+    .post-slider .prev{
+        position: absolute;
+        left: 30px;
+        top: 50%;
+        cursor: pointer;
+    font-size: 2em;
+    color: #12e4eb;
+        
+    }
+
+ .post-slider .post-wrapper {
+   width: 84%;
+    margin: 0 auto;
+    height: 350px;
+    overflow: hidden;
+    padding: 10px 0px 10px 0px;
+ }
+
+ .post-slider .post-wrapper .post {
+    width: 300px;
+    height: 330px;
+  background: white;
+  display: inline-block;
+  margin: 0px 10px;
+  border-radius: 5px;
+  box-shadow: 1rem 1rem 1rem -1rem #a0a0a0;
+ }
+
+ .post-slider .post-wrapper .post .post-info {
+   height: 130px;
+   padding: 0px 5px;
+ }
+ .post-slider .post-wrapper .post .slider-image {
+    width: 100%;
+    height: 200px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+ }
+ /* content */
+
+   .content {
+      width: 90%;
+      margin: 30px auto 30px;
+   
+      
+   }
+
+   .content .main-content {
+      width: 70%;
+      float: left;
+   }
+
+   .content .main-content.single {
+      background: white;
+      padding: 20px 50px;
+      font-size: 1.1em;
+      border-radius: 5px;
+   }
+
+    .content .main-content.single .post-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+   .content .main-content .post {
+     margin: 20px auto ;
+     width: 95%;
+     height: 270px;
+     border-radius: 5px;
+       background: white;
+       position: relative;
+   }
+
+   .content .popular .post {
+      border-top: 1px solid #ccc;
+      margin-top: 10px;
+      padding-top: 10px;
+   }
+
+    .content .popular .post img{
+      height: 60px;
+      width: 75px;
+      float: left;
+      margin-right: 10px;
+    }
+
+    
+   
+   .content .main-content .post .read-more {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      border: 1px solid #0c5d66;
+      background: transparent;
+      border-radius: 0px;
+      color: #0E94A0;
+   }
+
+   .content .main-content .post .read-more:hover {
+      background: #0f4d54;
+      color: white !important;
+      transition: .25s;
+   }
+
+    .content .main-content .post .post-image {
+      width: 40%;
+      height: 100%;
+      float: left;
+      border-top-left-radius: 5px;
+      border-bottom-right-radius: 5px;
+      border-top-right-radius: 5px;
+      border-bottom-left-radius: 5px;
+      }
+    
+
+    .content .main-content .post .post-preview {
+      width: 60%;
+      padding: 10px;
+      float: right;
+    }
+
+
+   .content .main-content .recent-post-tittle {
+      margin: 20px;
+   }
+
+   .content .sidebar {
+      width: 30%;
+      float: left;
+      height: 300px;
+   }
+
+    .content .sidebar.single {
+     
+      padding: 0px 10px;
+    }
+      
+
+   .content .sidebar .section {
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+   }
+
+   .content .sidebar .section .section-title {
+      margin: 10px 0px 10px 0px;
+   }
+
+   .content .sidebar .section.search {
+      margin-top: 80px;
+   }
+
+   .content .sidebar .section.topics ul li a {
+      border-bottom: 1px solid grey;
+      display: block;
+      padding: 15px 0px 15px 0px;
+       transition: all 0.3s;
+   }
+
+    .content .sidebar .section.topics ul li a:hover {
+      transition: all 0.3s;
+      padding-left: 10px;
+    }
+   .content .sidebar .section.topics ul {
+      list-style: none;
+      padding: 0px;
+      margin: 0px;
+      border-top: 1px solid grey;
+   }
+   .post .post-info .post-text {
+      font-size: 0.9em;
+      color: black;
+      font-family: 'Times New Roman', Times, serif;
+   }
+
+ @media only screen and (max-width: 750px){
+      header{
+         position: relative;
+      }
+     
+      header .logo {
+         float: none;
+         display: block;
+         margin: 0px auto;
+         background: #008489;
+      }
+      header ul {
+         background: #008489;
+         width: 100%;
+         max-height: 0px;
+         overflow: hidden;
+      }
+      header ul li {
+        width: 100%;
+      }
+       header ul li ul {
+         position: static;
+         display: block;
+         width: 100%;
+      }
+
+      header .menu-toggle {
+         display: block;
+          position: absolute;
+         right: 30px;
+         top: 20px;
+         cursor: pointer;                                                           
+ }
+      .nav.showing {
+         max-height: 100em; 
+         display: block;
+      }
+      header ul li ul li a {
+         padding: 10px;
+         color: white;
+         background: #008489;
+         padding-left: 50px;
+         display: block;
+      }
+     
+     
+      
+}
+@media only screen and (max-width: 934px) {
+    .content {
+         width: 100%;
+      }
+      .content .main-content {
+         width: 100%;
+          padding:  10px;
+      }
+      .content .sidebar {
+         width: 100%;
+         padding:  10px;
+      }
+      .content .sidebar .section-search {
+         margin-top: 30px;
+      }
+
+      .content .main-content .post {
+     width: 100%;
+   }
+
+}
+
+@media only screen and (max-width: 600px) {
+   .content {
+      padding-bottom: 520px;
+   }
+   
+    .content .main-content .post .post-image {
+      width: 100%;
+     
+      }
+    
+
+    .content .main-content .post .post-preview {
+      width: 100%;
+      
+    }
+
+    .content .main-content .post {
+     height: auto;
+   }
+   .content .main-content .post .read-more {
+      position: static;
+      width: 100%;
+      display: block;
+      text-align: center;
+   }
+}
+
+ 
+
+ .post-info .far {
+   font-family: 'Times New Roman', Times, serif;
+   color: black;
+   font-weight: 400;
+
+ }
+
+.post-preview .far {
+   font-family: 'Times New Roman', Times, serif;
+   color: black;
+   font-weight: 400;
+
+ }
+
+ .footer{
+    background-color: rgb(18, 137, 137);
+    color: #cbcbcb;
+    font-family:"ubuntu condensed", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+      flex-direction: column;
+      margin-top: -4px;
+}
+.footer > .footer-logo img{
+    /* filter: brightness(50%); */
+    opacity: 0.5;
+}
+.footer > .footer-phone-hours span{
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 1em;
+    letter-spacing: 2px;
+}
+.footer > .footer-phone-hours > .hours{
+    font-size: 0.8em;
+    color: #cea135;
+    text-transform: capitalize;
+}
+
+.footer > .links-wrapper{
+    margin-top: 40px;
+    margin-bottom: 40px;
+    width: 400px;
+}
+.footer > .social-media-icons-wrapper {
+     margin-top: 40px;
+    margin-bottom: 40px;
+    width: 300px;
+    display: flex;
+    justify-content: space-around;
+    padding-top: 15px;
+    
+}
+
+.footer > .social-media-icons-wrapper a {
+   font-size: 1.5em;
+   color: #cbcbcb;
+   transition: o.5s;
+    
+}
+
+.footer > .social-media-icons-wrapper a:hover {
+    color: #cea135;
+}
+
+.footer > .copyright-wrapper {
+    font-size: 0.8em;
+    margin-bottom:42px;
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    padding-top: 20px;
+}

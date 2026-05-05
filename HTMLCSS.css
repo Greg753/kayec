@@ -1,0 +1,68 @@
+.page-container{
+    display: flex;
+    justify-content: center;
+}
+.page-container > .content-wrapper {
+    width: 1000px;  
+}
+
+.page-container > .content-wrapper > #chef {
+    width: 350px;
+    margin: 25px;
+    float:left ;
+}
+.page-container > .content-wrapper > .pages h1 {
+    font-family:"Roboto slab",serif;
+    color:#cea135 ;
+    margin-left: 25px;
+
+}
+.page-container > .content-wrapper > .pages li {
+    font-family: "Roboto slab",sans-serif;
+    color: #000; ;
+    margin-left: 25px;
+    font-size: 15px;
+    border-spacing: 30px;
+    font-size: 15px;
+}
+.Tittle-group > .Main-title > .title h1 {
+    font-family: "ubuntu condensed",sans-serif;
+    color: #000;
+    margin-left: 100pxpx;
+    font-size: 70px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0px;
+    display: block;
+    padding-top: 2px;
+    background-color: #646464;
+    background-size: cover;
+    height: 200px;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    background-size: 100% ;
+    background-repeat: no-repeat;
+    transform: skewY(-6deg);
+    transform-origin: top left;
+    filter: brightness(50%);
+    
+    
+}
+#breadcrumps > .breadcrumps-inner > .breadcrumps-trail {
+    font-family: "Roboto slab",sans-serif;
+    color: #000;
+    margin-left: 40px;
+    font-size: 15px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+    display: block;
+    padding-top: 40px;
+  
+    
+}
+#breadcrumps > .breadcrumps-inner > .breadcrumps-trail a {
+    text-decoration: none;
+    background-size: cover;
+    background-color: ;
+}
