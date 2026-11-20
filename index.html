@@ -1,74 +1,538 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="styles/homepage.css">
-  
-  <title>HOME</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAYEC | Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0A3D91; --blue-2:#1556C0; --red:#D62839; --paper:#F6F8FC; --ink:#0B1B33; --muted:#4A5A73; --line:#D8E0EE; --card:#ffffff;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Instrument Sans","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0a1428;--ink:#e9eefb;--muted:#9fb0cf;--line:#223357;--card:#0f1c38;--blue:#072a66;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0a1428;--ink:#e9eefb;--muted:#9fb0cf;--line:#223357;--card:#0f1c38;--blue:#072a66;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;letter-spacing:-.02em}
+
+/* Logo section */
+.top{background:var(--blue);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo svg{width:56px;height:56px;flex:none}
+.logo b{display:block;font:800 1.75rem/1 var(--head);letter-spacing:.04em}
+.logo small{display:block;font-size:.8rem;opacity:.8;margin-top:4px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:#fff}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:600;padding:13px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body);font-size:1rem}
+.btn:hover{background:#b71f2e}
+.top .btn,footer .btn{box-shadow:0 0 0 2px #fff}
+.top :focus-visible,footer :focus-visible{outline-color:#fff}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+/* Hero */
+.hero{padding:72px 0 96px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:800;max-width:14ch}
+.hero p{max-width:46ch;font-size:1.2rem;opacity:.9;margin:22px 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.sunrise{width:100%;max-width:380px;justify-self:center;aspect-ratio:1}
+
+/* Body */
+section{padding:84px 0}
+.intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.intro h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:700}
+.intro p{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.programs{background:var(--card);border-block:1px solid var(--line)}
+.programs h2{font-size:clamp(1.8rem,3.4vw,2.7rem);margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.card svg{width:40px;height:40px;margin-bottom:18px}
+.card h3{font-size:1.35rem;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.card:nth-child(1){border-top:5px solid var(--red)}
+.card:nth-child(2){border-top:5px solid var(--blue-2)}
+.card:nth-child(3){border-top:5px solid var(--ink)}
+.join{background:var(--red);color:#fff;border-radius:20px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.join h2{font-size:clamp(1.7rem,3vw,2.4rem);max-width:20ch}
+.join p{margin:10px 0 0;max-width:46ch}
+.join .btn{background:#fff;color:#0A3D91;box-shadow:none}
+.join .btn:hover{background:#eef2fb}
+
+[hidden]{display:none!important}
+nav a[aria-current]{border-color:#fff}
+.ph{padding:64px 0 24px}.ph h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;max-width:18ch}.ph p{color:var(--muted);max-width:56ch;font-size:1.15rem;margin:16px 0 0}
+.pg{padding:32px 0 88px}.pg h2{font-size:1.7rem;margin-bottom:14px}.pg p{color:var(--muted);max-width:62ch;margin:0 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.prog{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:32px 0;border-top:1px solid var(--line)}
+.prog h2{margin:0}.prog ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.ev{display:grid;grid-template-columns:88px 1fr auto;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.date{background:var(--blue);color:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 0;font:700 1.9rem/1 var(--head)}
+.date span{display:block;font:600 .8rem var(--body);margin-top:4px;color:#cfe0ff}
+.ev h3{font-size:1.25rem}.ev p{margin:4px 0 0;color:var(--muted)}
+.pg label{display:block;font-weight:600;margin:16px 0 6px}
+.pg input,.pg textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.opt{padding:12px 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 1rem var(--body);cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.pg .btn{background:var(--blue-2);color:#fff;margin-top:20px}.pg .btn:hover{background:var(--blue)}
+.fm{min-height:1.4em;margin-top:12px;font-weight:600}
+.note{font-size:.9rem}
+@media (max-width:860px){.two,.vals{grid-template-columns:1fr}.prog{grid-template-columns:1fr;gap:8px}.ev{grid-template-columns:72px 1fr}.ev .btn{grid-column:1/-1;justify-self:start}}
+
+.meta{font-size:.9rem;color:var(--muted);margin:6px 0 0!important}
+.tag{display:inline-block;font:600 .75rem var(--body);padding:3px 10px;border-radius:999px;background:var(--red);color:#fff;margin-right:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chips .opt{padding:8px 16px}
+.prog .btn{margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+details.post{border-top:1px solid var(--line);padding:22px 0}
+details.post summary{cursor:pointer;list-style:none}details.post summary::-webkit-details-marker{display:none}
+details.post summary h3{font-size:1.45rem;margin-top:10px}
+details.post p{max-width:62ch}details.post[open] summary{margin-bottom:12px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.pg select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+
+/* Programs and blog expansion */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.blk{margin:40px 0 18px!important}.blk.big{margin-top:64px!important}
+.vals.tight{margin-top:0}.vals .card .meta{margin:0 0 6px!important}.vals .card h3{margin-bottom:14px}
+.vals .card .opt{padding:8px 16px;font-size:.95rem}
+.prog{scroll-margin-top:16px}
+.facts{margin:16px 0 0;padding:0;display:grid;gap:8px}.facts div{display:flex;gap:10px;font-size:.92rem}
+.facts dt{font-weight:600;min-width:44px;color:var(--ink)}.facts dd{margin:0;color:var(--muted)}
+.sub3{font-size:1rem!important;margin:18px 0 0!important;font-family:var(--body)!important;letter-spacing:0!important;font-weight:600}
+.prog .good{margin:16px 0 0;font-weight:500}
+.steps.tight{margin-top:0}
+.faqs{border-bottom:1px solid var(--line)}
+details.faq{border-top:1px solid var(--line);padding:18px 0}
+details.faq summary{cursor:pointer;font-weight:600;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--blue-2)}
+details.faq[open] summary::after{content:"\2212"}
+details.faq p{margin:12px 0 0}
+.cta2{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:64px}
+.cta2 h2{margin:0 0 6px!important}.cta2 p{margin:0!important}.cta2 .btn{margin-top:0!important}
+.blogtools{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.blogtools .chips{margin:0}.search{flex:0 1 280px;min-width:200px}.search input{border-radius:999px;padding:10px 18px}
+details.post .excerpt{margin:8px 0 0}details.post[open] .excerpt{display:none}
+details.post ul,details.post ol{max-width:62ch;color:var(--muted);margin:0 0 14px;padding-left:22px}details.post li{margin:6px 0}
+details.post summary h3::after{content:"  \2193";font-size:.8em;color:var(--blue-2)}details.post[open] summary h3::after{content:"  \2191"}
+#blogEmpty{margin:24px 0;font-weight:600}
+/* Footer */
+footer{background:var(--blue);color:#fff;padding:64px 0 28px;margin-top:40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:40px}
+footer h3{font-size:1rem;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:8px 0}
+footer a{text-decoration:none;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+footer p{margin:12px 0 0;opacity:.8;font-size:.95rem;max-width:34ch}
+.sub{display:flex;gap:8px;flex-wrap:wrap}
+.sub input{flex:1 1 160px;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+.sub input::placeholder{color:rgba(255,255,255,.6)}
+#msg{min-height:1.4em;font-size:.9rem;margin-top:8px;color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.2);margin-top:48px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem;opacity:.8}
+
+@media (max-width:860px){
+  nav{order:3;width:100%}nav ul{gap:18px;flex-wrap:wrap}.bar{flex-wrap:wrap}
+  .hero,.intro,.fgrid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .sunrise{max-width:240px;justify-self:start}
+  .join{padding:36px 28px}
+  section{padding:60px 0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sun-rise{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{transform:translateY(60px)}to{transform:none}}
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="class logo">
-      <h1 class="logo-text"><span>KAYEC</span>CBO</h1>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#top" aria-label="KAYEC home">
+        <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#fff"/>
+          <path d="M20 14v36M20 33l22-19" stroke="#0A3D91" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M26 31l18 19" stroke="#D62839" stroke-width="7" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span><b>KAYEC</b><small>Organization</small></span>
+      </a>
+      <nav aria-label="Main"><ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></nav>
+      <a class="btn" href="#donate">Donate</a>
     </div>
-     <i class="fa fa-bars menu-toggle"></i>
-    <ul class="nav">
-      <li><a href="index.html">Home</a></li>
-       <li><a href="about.html">About us</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-         <li><a href="blog.html">Blog</a></li>
-          <li><a href="contactform.html">Contact</a></li>
-          <li>
-            <a href="index.html">
-              <i class="fa fa-user"></i>
-              Homepage
-              <i class="fa fa-chevron-down" style="font-size: .8em;"></i>
-            </a>
-            <ul>
-              <li><a href="">Dashboard</a></li>
-              <li><a href="" class="logout">logout</a></li>
-            </ul>
-          </li>
-    </ul>
-  </header>
 
-  <main>
-    <section class="hero-section">
-      <div class="section-content">
-        <div class="hero-details">
-          <h2 class="title">Welcome to KAYEC</h2>
-          <h3 class="subtitle">Your trusted patner in youth empowerment</h3>
-
-        <p class="description">We advocate for the wellbeing of young peaple in the society for a better future</p>
-
-        <div class="buttons">
-          <a href="about.html" class="button about-us">about us</a>
-          <a href="contactform.html" class="button contact-us">contact us</a>
-
-        </div>
-
-        </div>
-
-        <div class="hero-image-wrapper">
-          <img src="images/logos/WhatsApp Image 2025-08-06 at 15.57.36_0d4f71e2.jpg" alt="Hero" class="hero-image">
-
+    <div class="hero" id="top" data-view="home">
+      <div>
+        <h1>Building a stronger community, together.</h1>
+        <p>KAYEC brings people, skills and opportunities into one place, so every member can learn, lead and grow.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Become a member</a>
+          <a class="btn ghost" href="#programs">See our programs</a>
         </div>
       </div>
+      <svg class="sunrise" viewBox="0 0 400 400" role="img" aria-label="Sun rising over green hills">
+        <g class="sun-rise"><circle cx="200" cy="190" r="120" fill="#D62839"/></g>
+        <path d="M0 400V270c60-50 120-50 200-10s150 30 200-20v160z" fill="#1556C0"/>
+        <path d="M0 400V320c70-40 140-30 210 0s130 20 190-10v90z" fill="#072A66"/>
+      </svg>
+    </div>
+  </div>
+</header>
 
-    </section>
-  </main>
+<main>
+  <div data-view="home">
+  <section id="home-about">
+    <div class="wrap intro">
+      <h2>Who we are</h2>
+      <div>
+        <p>KAYEC is a community organization built around one idea: people do better when they have somewhere to belong and something to work toward.</p>
+        <p>We run practical programs, connect members with mentors and partners, and back local ideas until they work. Replace this text with your own mission statement.</p>
+      </div>
+    </div>
+  </section>
 
-   <div class="footer">
-                 
-              <div class="copyright-wrapper">
-            <p>Copyright&copy;KAYEC CBO.All rights reserved</p>
-         
-     </div>
+  <section class="programs" id="home-programs">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <div class="grid">
+        <article class="card">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l16-8 16 8-16 8z"/><path d="M10 18v9c0 3 20 3 20 0v-9"/></svg>
+          <h3>Learn</h3>
+          <p>Workshops and training that turn interest into skills you can use.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="5"/><circle cx="28" cy="16" r="4"/><path d="M4 33c0-6 5-10 10-10s10 4 10 10M24 25c5-1 12 1 12 8"/></svg>
+          <h3>Connect</h3>
+          <p>Meet members, mentors and partners who can open the next door.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 34V12M10 22l10-10 10 10"/><path d="M6 6h28"/></svg>
+          <h3>Lead</h3>
+          <p>Start a project, run an event, and get the support to see it through.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-   <script src="home.js"></script>
-  
+  <section id="home-join">
+    <div class="wrap">
+      <div class="join">
+        <div>
+          <h2>Ready to be part of KAYEC?</h2>
+          <p>Tell us a little about yourself and we will get back to you with next steps.</p>
+        </div>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div data-view="about" hidden>
+    <div class="wrap"><div class="ph"><h1>About KAYEC</h1><p>Who we are, why we exist and what we stand for.</p></div>
+    <div class="pg"><div class="two">
+      <div><h2>Our mission</h2><p>To give every member a place to belong, the skills to grow and the support to lead. Replace this with KAYEC’s own mission statement.</p></div>
+      <div><h2>Our story</h2><p>KAYEC started as a small group with a shared goal and grew into an organization that serves its whole community. Add your founding story, year and milestones here.</p></div></div>
+      <div class="vals">
+        <article class="card"><h3>Belonging</h3><p>Everyone who walks in is welcome and has a role to play.</p></article>
+        <article class="card"><h3>Opportunity</h3><p>We open doors to learning, work and leadership.</p></article>
+        <article class="card"><h3>Accountability</h3><p>We are open about our work and how every donation is used.</p></article>
+      </div></div></div>
+  </div>
+
+  <div data-view="programs" hidden>
+    <div class="wrap"><div class="ph"><h1>Programs for young people</h1><p>Six programs, built with and for youth. Pick one or join several. Every program is free to join, and you can start any time of year.</p></div>
+    <div class="pg">
+      <div class="chips" role="group" aria-label="Jump to a program"><button class="opt" type="button" data-jump="prog-digital">Digital and career skills</button><button class="opt" type="button" data-jump="prog-mentorship">Mentorship</button><button class="opt" type="button" data-jump="prog-enterprise">Youth enterprise</button><button class="opt" type="button" data-jump="prog-leadership">Leadership academy</button><button class="opt" type="button" data-jump="prog-arts">Arts, sports and wellbeing</button><button class="opt" type="button" data-jump="prog-community">Community action</button></div>
+      <h2 class="blk">Not sure where to start?</h2>
+      <div class="vals tight"><article class="card"><p class="meta">I want a job or a better CV</p><h3>Digital and career skills</h3><button class="opt" type="button" data-jump="prog-digital">See details</button></article><article class="card"><p class="meta">I need advice on what to study or do next</p><h3>Mentorship</h3><button class="opt" type="button" data-jump="prog-mentorship">See details</button></article><article class="card"><p class="meta">I have a business idea</p><h3>Youth enterprise</h3><button class="opt" type="button" data-jump="prog-enterprise">See details</button></article><article class="card"><p class="meta">I want to speak up and lead</p><h3>Leadership academy</h3><button class="opt" type="button" data-jump="prog-leadership">See details</button></article><article class="card"><p class="meta">I want to have fun and meet people</p><h3>Arts, sports and wellbeing</h3><button class="opt" type="button" data-jump="prog-arts">See details</button></article><article class="card"><p class="meta">I want to help my neighborhood</p><h3>Community action</h3><button class="opt" type="button" data-jump="prog-community">See details</button></article></div>
+      <h2 class="blk big">The programs</h2>
+      <div class="prog" id="prog-digital"><div><h2>Digital and career skills</h2><p class="meta">Weekly, in person and online</p><dl class="facts"><div><dt>Who</dt><dd>Ages 16 to 30</dd></div><div><dt>Where</dt><dd>Nairobi hub and online</dd></div><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Time</dt><dd>2 to 3 hours a week</dd></div></dl></div><div><p>Practical training that gets you ready for work or further study, whether you are starting from zero or sharpening what you already know.</p><h3 class="sub3">What you will do</h3><ul><li>Computer basics, coding and graphic design sessions</li><li>CV writing, interview practice and job-search help</li><li>Short courses with certificates</li><li>Open lab hours to practise and ask for help</li></ul><h3 class="sub3">What you leave with</h3><ul><li>A finished, one-page CV you can send today</li><li>A small project or portfolio piece to show employers</li><li>A certificate for each short course you complete</li></ul><p class="good">Good for school leavers, students and job seekers. No experience needed.</p><a class="btn" href="#contact" data-prog="Digital and career skills">Join this program</a></div></div>
+<div class="prog" id="prog-mentorship"><div><h2>Mentorship</h2><p class="meta">Matched for 6 months</p><dl class="facts"><div><dt>Who</dt><dd>Ages 15 to 30</dd></div><div><dt>Where</dt><dd>In person, phone or video</dd></div><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Time</dt><dd>About 3 hours a month</dd></div></dl></div><div><p>Get paired with a mentor who has walked the path you want to take, then meet other mentees who are working toward goals of their own.</p><h3 class="sub3">What you will do</h3><ul><li>One-on-one monthly sessions with your mentor</li><li>Group mentorship circles</li><li>Career and education guidance</li><li>A goal plan reviewed at the start, middle and end</li></ul><h3 class="sub3">What you leave with</h3><ul><li>A clear plan for your next 6 to 12 months</li><li>A mentor you can keep in touch with</li><li>Confidence in asking for advice and opportunities</li></ul><p class="good">Good for anyone choosing a course or career, or feeling stuck. Matching depends on mentor availability, so apply early.</p><a class="btn" href="#contact" data-prog="Mentorship">Join this program</a></div></div>
+<div class="prog" id="prog-enterprise"><div><h2>Youth enterprise</h2><p class="meta">Two cohorts a year</p><dl class="facts"><div><dt>Who</dt><dd>Ages 18 to 30</dd></div><div><dt>Where</dt><dd>Nairobi hub, with online catch-ups</dd></div><div><dt>Cost</dt><dd>Free, application required</dd></div><div><dt>Time</dt><dd>One weekday evening and one Saturday a month</dd></div></dl></div><div><p>Turn a business idea into something real. You work with trainers and local business owners, test your idea with real customers and finish with a pitch.</p><h3 class="sub3">What you will do</h3><ul><li>Business planning and money skills (pricing, records, saving)</li><li>Customer research: talk to real buyers before you spend</li><li>Pitch days with local partners</li><li>Seed support for the strongest ideas, when funding allows</li></ul><h3 class="sub3">What you leave with</h3><ul><li>A simple business plan and budget</li><li>A three-minute pitch you have practised in front of an audience</li><li>Contacts among local business owners and partners</li></ul><p class="good">Good for anyone with an idea, or already trading and wanting to grow. Seats are limited each cohort.</p><a class="btn" href="#contact" data-prog="Youth enterprise">Join this program</a></div></div>
+<div class="prog" id="prog-leadership"><div><h2>Leadership academy</h2><p class="meta">Monthly weekend sessions</p><dl class="facts"><div><dt>Who</dt><dd>Ages 16 to 30</dd></div><div><dt>Where</dt><dd>Nairobi hub</dd></div><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Time</dt><dd>One weekend day a month</dd></div></dl></div><div><p>Build confidence, speak up and learn to lead a team. Each session mixes short teaching with practice, so you leave having actually done the thing.</p><h3 class="sub3">What you will do</h3><ul><li>Public speaking and facilitation</li><li>Running meetings and managing projects</li><li>Civic education and youth voice</li><li>A group project you plan and deliver with your cohort</li></ul><h3 class="sub3">What you leave with</h3><ul><li>The confidence to speak in front of a group</li><li>Hands-on experience leading a real project</li><li>A letter of participation for school, work or scholarship applications</li></ul><p class="good">Good for class reps, club officers, volunteers and anyone who wants to be heard.</p><a class="btn" href="#contact" data-prog="Leadership academy">Join this program</a></div></div>
+<div class="prog" id="prog-arts"><div><h2>Arts, sports and wellbeing</h2><p class="meta">Weekends</p><dl class="facts"><div><dt>Who</dt><dd>Ages 12 to 30</dd></div><div><dt>Where</dt><dd>Nairobi hub and local grounds</dd></div><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Time</dt><dd>Drop in any weekend</dd></div></dl></div><div><p>Spaces to play, create and look after yourself. Come once, come every week, or try something new each time.</p><h3 class="sub3">What you will do</h3><ul><li>Music, drama, art and storytelling clubs</li><li>Football, athletics and fitness days</li><li>Peer talks on mental health and life skills</li><li>Showcase days where clubs perform for the community</li></ul><h3 class="sub3">What you leave with</h3><ul><li>New friends outside school or work</li><li>A skill or hobby to keep growing</li><li>Habits and people that help you stay well</li></ul><p class="good">Good for everyone. This is the easiest place to start if you are not sure which program to pick.</p><a class="btn" href="#contact" data-prog="Arts, sports and wellbeing">Join this program</a></div></div>
+<div class="prog" id="prog-community"><div><h2>Community action</h2><p class="meta">Monthly drives</p><dl class="facts"><div><dt>Who</dt><dd>Ages 14 to 30</dd></div><div><dt>Where</dt><dd>Neighborhoods around Nairobi</dd></div><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Time</dt><dd>One drive a month, half a day</dd></div></dl></div><div><p>Make a visible difference where you live, and get credit for it. Volunteer hours are recorded so you can show them on a CV or application.</p><h3 class="sub3">What you will do</h3><ul><li>Clean-ups, tree planting and food drives</li><li>Youth-led neighborhood projects, with a small budget and a coach</li><li>Teamwork and project roles: lead, logistics, documentation</li><li>Volunteer hours recorded for your CV</li></ul><h3 class="sub3">What you leave with</h3><ul><li>A record of volunteer hours and a reference from a team lead</li><li>A project you can point to and say "I did that"</li><li>Stronger ties with your neighborhood</li></ul><p class="good">Good for first-time volunteers, school groups and friends who want to join together.</p><a class="btn" href="#contact" data-prog="Community action">Join this program</a></div></div>
+
+      <h2 class="blk big">How to join</h2>
+      <div class="steps tight">
+        <article class="card"><h3>Step 1: Sign up</h3><p>Send us your details through the contact page. Tell us your age and what you are hoping to get out of KAYEC.</p></article>
+        <article class="card"><h3>Step 2: Choose</h3><p>We reply with dates and help you pick the programs that fit your goals. You can pick more than one.</p></article>
+        <article class="card"><h3>Step 3: Start</h3><p>Attend your first session, meet your group and your facilitator, and bring a friend if you like.</p></article>
+      </div>
+      <h2 class="blk big">Questions we hear often</h2>
+      <div class="faqs"><details class="faq"><summary>Who can join?</summary><p>Young people aged 12 to 30, depending on the program. The age range is listed on each program above. If you are close to the edge of an age range, contact us and we will find a fit.</p></details><details class="faq"><summary>Do the programs cost anything?</summary><p>Programs are free for members. Some short courses may ask for a small contribution toward materials, and we will always tell you before you commit. Nobody is turned away for lack of money.</p></details><details class="faq"><summary>Can I join more than one program?</summary><p>Yes. Many members do mentorship alongside a skills or leadership program. We only ask that you attend regularly so your place is not wasted.</p></details><details class="faq"><summary>Do I need experience or a certificate to apply?</summary><p>No. Every program starts from where you are. Youth enterprise asks for a business idea, even a rough one, and mentorship asks for a goal, even a vague one.</p></details><details class="faq"><summary>What happens after I send my details?</summary><p>A team member replies within a few days to confirm your program, share dates and answer questions. You then come to your first session, and you can change your mind at any time.</p></details><details class="faq"><summary>Can a parent or guardian talk to someone first?</summary><p>Yes. Parents and guardians are welcome to get in touch through the contact page and to visit the hub before a young person joins.</p></details></div>
+      <div class="box cta2"><div><h2>Ready to start?</h2><p>Send us a message and we will help you choose your first program.</p></div><a class="btn" href="#contact">Get in touch</a></div>
+      <p class="note">Ages, schedules and costs on this page are sample details. Replace them with KAYEC’s real information.</p>
+    </div></div>
+  </div>
+
+  <div data-view="events" hidden>
+    <div class="wrap"><div class="ph"><h1>Events</h1><p>Sample events below. Replace them with your real calendar.</p></div>
+    <div class="pg">
+      <div class="chips" role="group" aria-label="Filter events">
+        <button class="opt" data-flt="events:all" aria-pressed="true" type="button">All</button>
+        <button class="opt" data-flt="events:Workshop" aria-pressed="false" type="button">Workshops</button>
+        <button class="opt" data-flt="events:Meetup" aria-pressed="false" type="button">Meetups</button>
+        <button class="opt" data-flt="events:Community" aria-pressed="false" type="button">Community</button>
+        <button class="opt" data-flt="events:Sports" aria-pressed="false" type="button">Sports and arts</button>
+      </div>
+      <div class="ev" data-g="events" data-c="Community"><div class="date">05<span>DEC</span></div><div><h3>Youth open day</h3><p><span class="tag">Free</span>Meet the team, try the programs and sign up. Nairobi, 10:00 to 16:00.</p></div><a class="btn" href="#contact">Reserve a spot</a></div>
+      <div class="ev" data-g="events" data-c="Workshop"><div class="date">12<span>DEC</span></div><div><h3>CV and interview clinic</h3><p><span class="tag">Free</span>Build a CV and practice interviews with volunteers from local employers.</p></div><a class="btn" href="#contact">Reserve a spot</a></div>
+      <div class="ev" data-g="events" data-c="Sports"><div class="date">19<span>DEC</span></div><div><h3>End-of-year football and music day</h3><p><span class="tag">Free</span>Friendly matches, open-mic and food. Bring a friend.</p></div><a class="btn" href="#contact">Reserve a spot</a></div>
+      <div class="ev" data-g="events" data-c="Meetup"><div class="date">16<span>JAN</span></div><div><h3>New member welcome</h3><p><span class="tag">Free</span>An easy start for new members: meet mentors, pick programs, make friends.</p></div><a class="btn" href="#contact">Reserve a spot</a></div>
+      <div class="ev" data-g="events" data-c="Workshop"><div class="date">06<span>FEB</span></div><div><h3>Start-your-business bootcamp</h3><p><span class="tag">Limited seats</span>A full-day workshop on turning an idea into a plan.</p></div><a class="btn" href="#contact">Reserve a spot</a></div>
+      <div class="ev" data-g="events" data-c="Community"><div class="date">20<span>FEB</span></div><div><h3>Neighborhood clean-up and tree planting</h3><p><span class="tag">Free</span>Gloves and refreshments provided. Volunteer hours recorded.</p></div><a class="btn" href="#contact">Reserve a spot</a></div>
+      <div class="ev" data-g="events" data-c="Meetup"><div class="date">13<span>MAR</span></div><div><h3>Youth leadership evening</h3><p><span class="tag">Free</span>Talks and Q&amp;A with young leaders from the community.</p></div><a class="btn" href="#contact">Reserve a spot</a></div>
+    </div></div>
+  </div>
+
+  <div data-view="blog" hidden>
+    <div class="wrap"><div class="ph"><h1>Blog</h1><p>Stories, opportunities and tips from the KAYEC community. Sample posts below.</p></div>
+    <div class="pg">
+      <div class="blogtools">
+        <div class="chips" role="group" aria-label="Filter posts">
+          <button class="opt" data-flt="blog:all" aria-pressed="true" type="button">All</button>
+          <button class="opt" data-flt="blog:Stories" aria-pressed="false" type="button">Stories</button>
+          <button class="opt" data-flt="blog:Opportunities" aria-pressed="false" type="button">Opportunities</button>
+          <button class="opt" data-flt="blog:Guides" aria-pressed="false" type="button">Guides</button>
+          <button class="opt" data-flt="blog:News" aria-pressed="false" type="button">News</button>
+        </div>
+        <div class="search"><label for="blogQ" class="vh">Search posts</label><input id="blogQ" type="search" placeholder="Search posts" autocomplete="off"></div>
+      </div>
+      <details class="post" data-g="blog" data-c="Stories"><summary><span class="tag">Stories</span><h3>From first workshop to first job</h3><p class="meta">20 November 2026 &middot; By a KAYEC member &middot; 4 min read</p><p class="excerpt">A short story template: where a member started, what changed, and where they are now.</p></summary><p>Add a member’s story here. A good story answers four questions: where did they start, what did they try, what got in the way, and what do they do now?</p><p>Keep it in their own words as much as you can. Short quotes work well, for example one sentence about what the first workshop felt like and one about the day they got the job.</p><p>Tip: ask the member for a photo and for permission to publish their name before you post.</p></details>
+<details class="post" data-g="blog" data-c="Opportunities"><summary><span class="tag">Opportunities</span><h3>Scholarships and internships open this month</h3><p class="meta">15 November 2026 &middot; KAYEC team &middot; 3 min read</p><p class="excerpt">A monthly roundup of scholarships, internships and grants, with deadlines.</p></summary><p>List current scholarships, internships and grants for young people, with the deadline, who can apply and a link to apply. Put the closest deadline first.</p><p>Before you apply to anything, check three things: the closing date, the documents you need, and whether there is any fee. A genuine opportunity will never ask you to pay to be considered.</p><p>Update this post monthly so members always have something fresh to act on.</p></details>
+<details class="post" data-g="blog" data-c="Guides"><summary><span class="tag">Guides</span><h3>How to write a CV with no work experience</h3><p class="meta">8 November 2026 &middot; Careers volunteer &middot; 4 min read</p><p class="excerpt">Start with what you do have: projects, volunteering, clubs and skills.</p></summary><p>Start with what you do have: school projects, volunteering, clubs and skills. Put them under clear headings and keep the CV to one page.</p><p>Add a short summary at the top that says who you are and what you are looking for. Then use this order:</p><ol><li>Name, phone number and a professional-looking email address</li><li>Summary of two or three lines</li><li>Education and any certificates</li><li>Projects, volunteering and activities</li><li>Skills, such as languages, software and teamwork</li><li>Two referees, with their permission</li></ol><p>Finally, ask a friend or a KAYEC volunteer to read it for spelling mistakes. Our CV and interview clinic is a good place to do this.</p></details>
+<details class="post" data-g="blog" data-c="News"><summary><span class="tag">News</span><h3>Applications open for the next mentorship cohort</h3><p class="meta">1 November 2026 &middot; KAYEC team &middot; 2 min read</p><p class="excerpt">Dates, who can apply and how to sign up for the next mentorship cohort.</p></summary><p>Share the dates, who can apply and how to sign up through the contact page. Say how many places there are and when you will announce who has been matched.</p><p>Mentors are also welcome. If you have a few hours a month and a career story to share, tell us about yourself through the contact page.</p></details>
+<details class="post" data-g="blog" data-c="Stories"><summary><span class="tag">Stories</span><h3>What our clean-up day taught us about teamwork</h3><p class="meta">25 October 2026 &middot; Community action team &middot; 3 min read</p><p class="excerpt">How the day went, how many volunteers came and what the area looks like now.</p></summary><p>Share how the day went, how many volunteers came and what the neighborhood looks like now. Before and after photos are the strongest part of a post like this.</p><p>Add one lesson the team learned, for example how splitting into small groups with a clear lead made the work faster, and one thing you would do differently next time.</p></details>
+<details class="post" data-g="blog" data-c="Guides"><summary><span class="tag">Guides</span><h3>Seven interview questions to practise this week</h3><p class="meta">18 October 2026 &middot; Careers volunteer &middot; 5 min read</p><p class="excerpt">Practise these questions out loud and you will walk into your next interview calmer.</p></summary><p>You cannot know every question, but most interviews come back to the same few. Practise these out loud, ideally with a friend:</p><ol><li>Tell me about yourself.</li><li>Why do you want this job or place?</li><li>What are your strengths?</li><li>Tell me about a time you worked in a team.</li><li>Tell me about a time something went wrong and what you did.</li><li>Where do you see yourself in a few years?</li><li>Do you have any questions for us?</li></ol><p>For the team and problem questions, use a simple shape: the situation, what you did, and what happened. Keep each answer under two minutes.</p><p>Always prepare two questions to ask them at the end, such as what a good first month looks like. Come to the CV and interview clinic to practise with volunteers from local employers.</p></details>
+<details class="post" data-g="blog" data-c="Guides"><summary><span class="tag">Guides</span><h3>A simple way to budget your first pay</h3><p class="meta">11 October 2026 &middot; Youth enterprise trainer &middot; 5 min read</p><p class="excerpt">Split your income into needs, wants and savings before you spend anything.</p></summary><p>The day money arrives is the best day to plan it. A common starting point is to split your income three ways: needs (rent, transport, food, airtime and data), wants, and savings. Many people begin near half, thirty percent and twenty percent, then adjust to fit their life.</p><p>Three habits make it work:</p><ul><li>Move your savings out first, before you spend, into a separate account or pocket that you do not touch for everyday things.</li><li>Write down what you spend for one month. Most people are surprised by small daily costs that add up.</li><li>Keep a small emergency amount, even a few hundred shillings a week, so one bad week does not become a debt.</li></ul><p>If you are starting a business, keep your business money and your personal money separate from day one. It makes your records, and your decisions, much clearer.</p></details>
+<details class="post" data-g="blog" data-c="Opportunities"><summary><span class="tag">Opportunities</span><h3>Volunteer roles open at KAYEC</h3><p class="meta">4 October 2026 &middot; KAYEC team &middot; 3 min read</p><p class="excerpt">Help run sessions, events and the community drives, and get hours recorded for your CV.</p></summary><p>We are looking for volunteers to help with sessions, event days and community drives. List the roles here, such as session assistant, event crew, photographer, social media helper and mentor, with the time each one needs.</p><p>Every volunteer gets their hours recorded and a reference from their team lead once they have completed a set number of hours. Say how to apply and when you will reply.</p></details>
+<details class="post" data-g="blog" data-c="Guides"><summary><span class="tag">Guides</span><h3>How to pitch your business idea in three minutes</h3><p class="meta">27 September 2026 &middot; Youth enterprise trainer &middot; 4 min read</p><p class="excerpt">A five-part structure that works for pitch days, funders and your first customers.</p></summary><p>A good pitch is short and clear. Try this five-part order:</p><ol><li><b>The problem.</b> Who has it and how do they cope today?</li><li><b>Your solution.</b> What you offer, in one sentence.</li><li><b>Your customers.</b> Who will pay, and how do you know?</li><li><b>The money.</b> What it costs, what you charge and what is left over.</li><li><b>The ask.</b> What you need next, whether that is advice, a first order or seed support.</li></ol><p>Practise with a timer and say it to three people before pitch day. If a friend cannot repeat your idea back to you, simplify it.</p></details>
+<details class="post" data-g="blog" data-c="News"><summary><span class="tag">News</span><h3>Highlights from this year so far</h3><p class="meta">20 September 2026 &middot; KAYEC team &middot; 3 min read</p><p class="excerpt">A short look back at what members have done together and what is coming next.</p></summary><p>Use this post to share the year in a few lines: the programs that ran, the events held, the number of members who joined, and one or two moments you are proud of. Real numbers and photos make this post credible.</p><p>Finish with what is coming next and how members, volunteers and supporters can take part.</p></details>
+<details class="post" data-g="blog" data-c="Guides"><summary><span class="tag">Guides</span><h3>Small habits for staying well when life is busy</h3><p class="meta">13 September 2026 &middot; Peer talks team &middot; 4 min read</p><p class="excerpt">Simple, free habits for sleep, movement and talking things through.</p></summary><p>Busy weeks make it easy to skip the basics. A few small habits help more than a big plan:</p><ul><li><b>Sleep.</b> Try to go to bed and wake at similar times, and keep your phone away from the bed.</li><li><b>Move.</b> A 20 minute walk or a kickabout counts. Join a weekend football or fitness day with friends.</li><li><b>Talk.</b> Pick one person you trust and check in with them regularly. Saying a worry out loud makes it smaller.</li><li><b>Ask for help early.</b> Struggling is normal. If things feel heavy for more than a couple of weeks, talk to a teacher, a doctor or a counsellor.</li></ul><p>Our peer talks on mental health and life skills run on weekends as part of the arts, sports and wellbeing program.</p></details>
+      <p id="blogEmpty" hidden>No posts match your search. Try another word or choose All.</p>
+      <div class="box cta2"><div><h2>Never miss a post</h2><p>Get new stories and opportunities by email. We send only what is useful.</p></div><button class="btn" id="blogSub" type="button">Subscribe</button></div>
+      <p class="note">Posts above are samples. Publish your own from the admin page and these will be replaced.</p>
+    </div></div>
+  </div>
+
+  <div data-view="contact" hidden>
+    <div class="wrap"><div class="ph"><h1>Contact us</h1><p>Questions, membership or partnership ideas? Send us a message.</p></div>
+    <div class="pg"><div class="two">
+      <div class="box">
+        <label for="cn">Your name</label><input id="cn" type="text" autocomplete="name">
+        <label for="ce">Email address</label><input id="ce" type="email" autocomplete="email">
+        <label for="cm">Message</label><textarea id="cm" rows="5"></textarea>
+        <button class="btn" id="cSend" type="button">Send message</button>
+        <div class="fm" id="cMsg" role="status"></div>
+      </div>
+      <div><h2>Find us</h2><p>Nairobi, Kenya</p><p><a href="mailto:info@kayec.org">info@kayec.org</a></p><p>+254 700 000 000</p><p class="note">Placeholder details. Replace with KAYEC’s real address, email and phone number.</p></div>
+    </div></div></div>
+  </div>
+
+  <div data-view="donate" hidden>
+    <div class="wrap"><div class="ph"><h1>Support KAYEC</h1><p>Your gift funds programs, events and member support.</p></div>
+    <div class="pg"><div class="two">
+      <div class="box">
+        <div class="opts" role="group" aria-label="Payment method"><button class="opt" data-m="mpesa" aria-pressed="true" type="button">M-Pesa (KES)</button><button class="opt" data-m="card" aria-pressed="false" type="button">Card (worldwide)</button></div>
+        <label for="dc" id="dcL" hidden>Currency</label><select id="dc" hidden><option>USD</option><option>EUR</option><option>GBP</option></select>
+        <div class="opts" role="group" aria-label="Frequency"><button class="opt" data-f="One-time" aria-pressed="true" type="button">One-time</button><button class="opt" data-f="Monthly" aria-pressed="false" type="button">Monthly</button></div>
+        <div class="opts" id="amtOpts" role="group" aria-label="Amount"></div>
+        <label for="da" id="daL">Other amount</label><input id="da" type="number" min="1" inputmode="numeric">
+        <label for="dn">Your name</label><input id="dn" type="text" autocomplete="name">
+        <label for="de">Email for your receipt</label><input id="de" type="email" autocomplete="email">
+        <div id="phoneRow"><label for="dp">M-Pesa phone number</label><input id="dp" type="tel" placeholder="0712 345 678" autocomplete="tel"></div>
+        <button class="btn" id="dGo" type="button">Donate</button>
+        <div class="fm" id="dMsg" role="status"></div>
+      </div>
+      <div><h2>Where your gift goes</h2><p>Workshops, mentorship, event costs and small grants for member projects. Add your real breakdown here.</p><h2>Other ways to give</h2><p>M-Pesa Paybill: 000000<br>Bank transfer: add account details</p><p class="note">M-Pesa gifts are one-time and confirmed on your phone. Card gifts are processed securely by Stripe. Replace the Paybill and bank details above with your own.</p></div>
+    </div></div></div>
+  </div>
+  <div data-view="admin" hidden>
+    <div class="wrap"><div class="ph"><h1>Admin</h1><p>Sign in to publish events and posts and to read what visitors send.</p></div>
+    <div class="pg"><div id="adminLogin" class="box" style="max-width:440px"><label for="al-email">Email</label><input id="al-email" type="email" autocomplete="username"><label for="al-pass">Password</label><input id="al-pass" type="password" autocomplete="current-password"><button class="btn" id="alGo" type="button">Sign in</button><div class="fm" id="alMsg" role="status"></div></div>
+    <div id="adminPanel" hidden><div class="two">
+      <div class="box"><h2>Add an event</h2>
+        <label for="ae-title">Title</label><input id="ae-title" type="text">
+        <label for="ae-date">Date</label><input id="ae-date" type="date">
+        <label for="ae-cat">Category</label><select id="ae-cat"><option>Workshop</option><option>Meetup</option><option>Community</option><option>Sports</option></select>
+        <label for="ae-desc">Description</label><input id="ae-desc" type="text">
+        <label for="ae-tag">Tag (optional, e.g. Free)</label><input id="ae-tag" type="text">
+        <button class="btn" id="aeAdd" type="button">Publish event</button><div class="fm" id="aeMsg" role="status"></div></div>
+      <div class="box"><h2>Add a blog post</h2>
+        <label for="ap-title">Title</label><input id="ap-title" type="text">
+        <label for="ap-cat">Category</label><select id="ap-cat"><option>Stories</option><option>Opportunities</option><option>Guides</option><option>News</option></select>
+        <label for="ap-author">Author</label><input id="ap-author" type="text">
+        <label for="ap-body">Post (new line = new paragraph)</label><textarea id="ap-body" rows="6"></textarea>
+        <button class="btn" id="apAdd" type="button">Publish post</button><div class="fm" id="apMsg" role="status"></div></div>
+    </div>
+    <h2 style="margin-top:48px">Submissions</h2><div id="inboxList"><p>Nothing yet.</p></div>
+    <h2 style="margin-top:32px">Manage content</h2><div id="manage"></div><button class="opt" id="alOut" type="button" style="margin-top:24px">Sign out</button></div>
+    </div></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top" aria-label="KAYEC home">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M20 14v36M20 33l22-19" stroke="#0A3D91" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M26 31l18 19" stroke="#D62839" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+          <span><b>KAYEC</b></span>
+        </a>
+        <p>Building a stronger community, together.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul><li><a href="#about">About</a></li><li><a href="#programs">Programs</a></li><li><a href="#events">Events</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li><li><a href="#donate">Donate</a></li></ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul><li>Nairobi, Kenya</li><li><a href="mailto:info@kayec.org">info@kayec.org</a></li><li>+254 700 000 000</li></ul>
+      </div>
+      <div>
+        <h3>Stay updated</h3>
+        <div class="sub">
+          <input id="email" type="email" placeholder="Your email address" aria-label="Email address">
+          <button class="btn" id="subBtn" type="button">Subscribe</button>
+        </div>
+        <div id="msg" role="status"></div>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 KAYEC. All rights reserved.</span><span><a href="#admin">Admin</a> &middot; <a href="#top">Back to top</a></span></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+document.getElementById('subBtn').addEventListener('click',function(){
+  var v=document.getElementById('email').value.trim(), m=document.getElementById('msg');
+  if(!/^\S+@\S+\.\S+$/.test(v)){m.textContent='Enter a valid email address.';return}subscribe(v,m);
+});
+var views=['home','about','programs','events','blog','contact','donate','admin'];
+function route(){var n=location.hash.slice(1);if(views.indexOf(n)<0)n='home';
+ document.querySelectorAll('[data-view]').forEach(function(e){e.hidden=e.getAttribute('data-view')!==n});
+ document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')==='#'+n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title='KAYEC | '+n.charAt(0).toUpperCase()+n.slice(1);window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+var ok=function(v){return /^\S+@\S+\.\S+$/.test(v)};
+document.getElementById('cSend').addEventListener('click',function(){
+ var m=document.getElementById('cMsg');
+ if(!document.getElementById('cn').value.trim()||!ok(document.getElementById('ce').value.trim())||!document.getElementById('cm').value.trim()){m.textContent='Enter your name, a valid email and a message.';return}
+ sendMsg(m)});
+var freq='One-time',amt=1000,meth='mpesa',cur='KES';
+var g=function(i){return document.getElementById(i)};
+var PRE={mpesa:[500,1000,2500,5000],card:[10,25,50,100]};
+function drawAmts(){var box=g('amtOpts');box.innerHTML='';
+ PRE[meth].forEach(function(v,i){var b=document.createElement('button');b.className='opt';b.type='button';b.textContent=cur+' '+v.toLocaleString();b.setAttribute('aria-pressed',i===1?'true':'false');
+  b.addEventListener('click',function(){box.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');amt=v;g('da').value=''});box.appendChild(b)});
+ amt=PRE[meth][1];g('daL').textContent='Other amount ('+cur+')';g('da').value=''}
+function setMeth(m){meth=m;cur=m==='mpesa'?'KES':g('dc').value;
+ g('phoneRow').hidden=m!=='mpesa';g('dc').hidden=g('dcL').hidden=m==='mpesa';
+ document.querySelectorAll('[data-m]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-m')===m?'true':'false')});
+ document.querySelector('[data-f="Monthly"]').disabled=m==='mpesa';
+ if(m==='mpesa'){freq='One-time';document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-f')==='One-time'?'true':'false')})}
+ drawAmts()}
+document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;freq=b.getAttribute('data-f');document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){setMeth(b.getAttribute('data-m'))})});
+g('dc').addEventListener('change',function(){cur=g('dc').value;drawAmts()});
+g('da').addEventListener('input',function(e){var v=+e.target.value;if(v>0){amt=v;g('amtOpts').querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed','false')})}});
+setMeth('mpesa');
+var dq=new URLSearchParams(location.search).get('donation');
+if(dq)g('dMsg').textContent=dq==='success'?'Thank you! Your donation was received.':'Your card payment was cancelled. No money was taken.';
+g('dGo').addEventListener('click',function(){var m=g('dMsg');
+ if(!g('dn').value.trim()||!ok(g('de').value.trim())||!(amt>0)){m.textContent='Enter an amount, your name and a valid email.';return}
+ if(meth==='mpesa'&&!/^(?:\+?254|0)[17]\d{8}$/.test(g('dp').value.replace(/[\s-]/g,''))){m.textContent='Enter a valid Safaricom or Airtel number, like 0712 345 678.';return}
+ pay(m)});
+var blogCat='all';
+function applyBlog(){var q=(document.getElementById('blogQ')?document.getElementById('blogQ').value:'').trim().toLowerCase(),n=0;
+ document.querySelectorAll('[data-g="blog"]').forEach(function(e){var ok=(blogCat==='all'||e.getAttribute('data-c')===blogCat)&&(!q||e.textContent.toLowerCase().indexOf(q)>-1);e.hidden=!ok;if(ok)n++});
+ var em=document.getElementById('blogEmpty');if(em)em.hidden=n>0}
+document.querySelectorAll('[data-jump]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-jump'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+document.querySelectorAll('[data-prog]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('cm');if(t&&!t.value.trim())t.value='I would like to join the '+b.getAttribute('data-prog')+' program.'})});
+document.querySelectorAll('[data-flt]').forEach(function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-flt').split(':'),g=p[0],c=p[1];
+ document.querySelectorAll('[data-flt^="'+g+':"]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+ if(g==='blog'){blogCat=c;applyBlog();return}
+ document.querySelectorAll('[data-g="'+g+'"]').forEach(function(e){e.hidden=!(c==='all'||e.getAttribute('data-c')===c)})})});
+var sb=null,isAdmin=false,evRows=[],poRows=[];
+var cfg=window.KAYEC_CONFIG||{};
+if(window.supabase&&/^https:\/\//.test(cfg.SUPABASE_URL||'')&&cfg.SUPABASE_URL.indexOf('YOUR')<0&&cfg.SUPABASE_ANON_KEY&&cfg.SUPABASE_ANON_KEY.indexOf('YOUR')<0){sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY)}
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function needSb(m){if(sb)return false;m.textContent='This form is not connected yet. Add your Supabase keys in frontend/config.js.';return true}
+async function ins(table,row,m,ok){if(needSb(m))return;var r=await sb.from(table).insert(row);if(r.error&&r.error.code!=='23505'){m.textContent='Could not send. Please try again.';return}m.textContent=ok}
+function sendMsg(m){return ins('messages',{name:$('cn').value.trim(),email:$('ce').value.trim(),message:$('cm').value.trim()},m,'Thanks, your message has been sent.')}
+function subscribe(v,m){return ins('subscribers',{email:v},m,'Thanks, you’re on the list.')}
+function put(host,sel,html){var h=$(host);if(!h){var f=document.querySelector(sel);if(!f)return;h=document.createElement('div');h.id=host;f.parentNode.insertBefore(h,f)}
+ document.querySelectorAll(sel+':not([data-db])').forEach(function(e){e.remove()});h.innerHTML=html}
+function renderEv(){if(!evRows.length&&!$('evHost')){manage();return}
+ put('evHost','.ev',evRows.map(function(r){var t=new Date(r.event_date+'T00:00:00');
+  return '<div class="ev" data-db="1" data-g="events" data-c="'+esc(r.category)+'"><div class="date">'+('0'+t.getDate()).slice(-2)+'<span>'+MON[t.getMonth()]+'</span></div><div><h3>'+esc(r.title)+'</h3><p>'+(r.tag?'<span class="tag">'+esc(r.tag)+'</span>':'')+esc(r.description)+'</p></div><a class="btn" href="#contact">Reserve a spot</a></div>'}).join(''));manage()}
+function renderPo(){if(!poRows.length&&!$('poHost')){manage();return}
+ put('poHost','details.post',poRows.map(function(r){var when=new Date(r.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  return '<details class="post" data-db="1" data-g="blog" data-c="'+esc(r.category)+'"><summary><span class="tag">'+esc(r.category)+'</span><h3>'+esc(r.title)+'</h3><p class="meta">'+when+(r.author?' &middot; '+esc(r.author):'')+' &middot; '+Math.max(1,Math.round(String(r.body||'').split(/\s+/).length/200))+' min read</p><p class="excerpt">'+esc(String(r.body||'').replace(/\s+/g,' ').slice(0,150))+(String(r.body||'').length>150?'...':'')+'</p></summary>'+String(r.body||'').split('\n').filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</details>'}).join(''));applyBlog();manage()}
+async function loadPublic(){if(!sb)return;
+ var e=await sb.from('events').select('*').order('event_date');if(!e.error){evRows=e.data;renderEv()}
+ var p=await sb.from('posts').select('*').order('created_at',{ascending:false});if(!p.error){poRows=p.data;renderPo()}}
+function delBtn(t,id){return '<button class="opt" data-del="'+t+'|'+id+'" type="button">Delete</button>'}
+function manage(){if(!isAdmin)return;var r=function(t,id,x){return '<div class="row"><span>'+esc(x)+'</span>'+delBtn(t,id)+'</div>'};
+ $('manage').innerHTML=(evRows.map(function(x){return r('events',x.id,'Event: '+x.title)}).join('')+poRows.map(function(x){return r('posts',x.id,'Post: '+x.title)}).join(''))||'<p>No published items yet.</p>'}
+async function loadAdmin(){var q=function(t){return sb.from(t).select('*').order('created_at',{ascending:false})},a=await q('messages'),g=await q('pledges'),s=await q('subscribers'),d=await q('donations'),h='';
+ (d.data||[]).forEach(function(x){h+='<div class="row"><span><b>Donation ['+esc(x.status)+']:</b> '+esc(x.name)+', '+esc(x.email)+', '+esc(x.currency)+' '+esc(x.amount)+' ('+esc(x.frequency)+', '+esc(x.provider)+(x.receipt?', '+esc(x.receipt):'')+')</span></div>'});
+ (a.data||[]).forEach(function(x){h+='<div class="box" style="margin-bottom:14px"><p><b>'+esc(x.name)+'</b> &middot; '+esc(x.email)+'</p><p>'+esc(x.message)+'</p>'+delBtn('messages',x.id)+'</div>'});
+ (g.data||[]).forEach(function(x){h+='<div class="row"><span><b>Pledge:</b> '+esc(x.name)+', '+esc(x.email)+', KES '+esc(x.amount)+' ('+esc(x.frequency)+')</span>'+delBtn('pledges',x.id)+'</div>'});
+ (s.data||[]).forEach(function(x){h+='<div class="row"><span><b>Subscriber:</b> '+esc(x.email)+'</span>'+delBtn('subscribers',x.id)+'</div>'});
+ $('inboxList').innerHTML=h||'<p>Nothing yet.</p>'}
+function showAdmin(){$('adminLogin').hidden=isAdmin;$('adminPanel').hidden=!isAdmin;if(isAdmin){loadAdmin();manage()}}
+async function checkAdmin(){if(!sb)return;var s=await sb.auth.getSession(),u=s.data.session&&s.data.session.user;
+ if(!u){isAdmin=false}else{var r=await sb.from('admins').select('user_id').eq('user_id',u.id);isAdmin=!!(r.data&&r.data.length)}showAdmin()}
+$('alGo').addEventListener('click',async function(){var m=$('alMsg');if(needSb(m))return;
+ var r=await sb.auth.signInWithPassword({email:$('al-email').value.trim(),password:$('al-pass').value});
+ if(r.error){m.textContent='Sign-in failed. Check your email and password.';return}
+ await checkAdmin();m.textContent=isAdmin?'':'This account is not an admin.'});
+$('alOut').addEventListener('click',async function(){await sb.auth.signOut();$('al-pass').value='';checkAdmin()});
+document.addEventListener('click',async function(e){var b=e.target.closest&&e.target.closest('[data-del]');if(!b||!sb)return;
+ if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Click again to delete';return}
+ var p=b.getAttribute('data-del').split('|'),r=await sb.from(p[0]).delete().eq('id',p[1]);
+ if(r.error){b.textContent='Could not delete';return}await loadPublic();if(isAdmin)loadAdmin()});
+$('aeAdd').addEventListener('click',async function(){var m=$('aeMsg'),t=$('ae-title').value.trim(),d=$('ae-date').value;if(!sb)return;if(!t||!d){m.textContent='Add a title and a date.';return}
+ var r=await sb.from('events').insert({title:t,event_date:d,category:$('ae-cat').value,description:$('ae-desc').value.trim(),tag:$('ae-tag').value.trim()||null});
+ if(r.error){m.textContent='Could not publish the event.';return}m.textContent='Event published.';['ae-title','ae-desc','ae-tag'].forEach(function(i){$(i).value=''});loadPublic()});
+$('apAdd').addEventListener('click',async function(){var m=$('apMsg'),t=$('ap-title').value.trim(),b=$('ap-body').value.trim();if(!sb)return;if(!t||!b){m.textContent='Add a title and the post text.';return}
+ var r=await sb.from('posts').insert({title:t,category:$('ap-cat').value,author:$('ap-author').value.trim()||null,body:b});
+ if(r.error){m.textContent='Could not publish the post.';return}m.textContent='Post published.';['ap-title','ap-author','ap-body'].forEach(function(i){$(i).value=''});loadPublic()});
+async function pay(m){if(needSb(m))return;var btn=$('dGo'),fn,body={name:$('dn').value.trim(),email:$('de').value.trim(),amount:amt,frequency:freq};
+ if(meth==='mpesa'){fn='mpesa-stk-push';body.phone=$('dp').value.replace(/\s/g,'')}else{fn='stripe-checkout';body.currency=cur.toLowerCase()}
+ btn.disabled=true;m.textContent='Processing...';
+ try{var r=await sb.functions.invoke(fn,{body:body});if(r.error||!r.data||r.data.error)throw 0;
+  if(meth==='mpesa'){m.textContent=r.data.message}else{m.textContent='Redirecting to secure checkout...';window.location.href=r.data.url}}
+ catch(e){m.textContent='Payment could not be started. Please try again in a moment.'}
+ btn.disabled=false}
+$('blogQ').addEventListener('input',applyBlog);
+$('blogSub').addEventListener('click',function(){var e=$('email');e.scrollIntoView({behavior:'smooth',block:'center'});e.focus()});
+if(sb){loadPublic();checkAdmin();sb.auth.onAuthStateChange(function(){checkAdmin()})}
+</script>
 </body>
 </html>

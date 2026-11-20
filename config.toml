@@ -1,0 +1,7 @@
+# Only the two functions called by Safaricom and Stripe skip JWT checks.
+# They protect themselves (secret token in the URL, and Stripe signature check).
+[functions.mpesa-callback]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
